@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏕️ 야영 속 친구 존중 퀴즈</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #fff8e1 50%, #e3f2fd 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* ===== 인트로 화면 ===== */
+        .intro-screen {
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .intro-screen .camp-icon {
+            font-size: 80px;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        .intro-screen h1 {
+            font-size: 2em;
+            color: #2e7d32;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .intro-screen .subtitle {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .intro-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+
+        .intro-card h3 {
+            color: #1565c0;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .intro-card p {
+            color: #444;
+            line-height: 1.8;
+            font-size: 1em;
+        }
+
+        .start-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #43a047, #66bb6a);
+            color: white;
+            font-size: 1.4em;
+            font-weight: 700;
+            padding: 18px 60px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 6px 20px rgba(67, 160, 71, 0.4);
+            transition: all 0.3s;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(67, 160, 71, 0.5);
+        }
+
+        /* ===== 진행바 ===== */
+        .progress-area {
+            margin-bottom: 25px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .progress-text span {
+            font-weight: 700;
+            color: #2e7d32;
+            font-size: 1em;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 14px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #66bb6a, #43a047);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* ===== 퀴즈 카드 ===== */
+        .quiz-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            animation: slideUp 0.5s ease;
+        }
+
+        .quiz-header {
+            padding: 20px 25px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quiz-header .q-emoji {
+            font-size: 1.5em;
+        }
+
+        .situation-box {
+            margin: 20px;
+            padding: 20px;
+            background: #fff8e1;
+            border-radius: 16px;
+            border-left: 5px solid #ffb300;
+        }
+
+        .situation-box .label {
+            font-weight: 700;
+            color: #f57f17;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+        }
+
+        .situation-box p {
+            color: #333;
+            line-height: 1.9;
+            font-size: 1.05em;
+        }
+
+        .question-box {
+            margin: 0 20px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-radius: 16px;
+            border-left: 5px solid #43a047;
+        }
+
+        .question-box .label {
+            font-weight: 700;
+            color: #2e7d32;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+        }
+
+        .question-box p {
+            color: #1b5e20;
+            line-height: 1.8;
+            font-size: 1.08em;
+            font-weight: 600;
+        }
+
+        /* ===== 버튼 영역 ===== */
+        .btn-area {
+            display: flex;
+            gap: 16px;
+            padding: 25px 20px;
+            justify-content: center;
+        }
+
+        .answer-btn {
+            flex: 1;
+            max-width: 200px;
+            padding: 18px 10px;
+            border: 3px solid #e0e0e0;
+            border-radius: 16px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .answer-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .answer-btn .btn-icon {
+            font-size: 2.5em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .answer-btn .btn-text {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .answer-btn.btn-o:hover, .answer-btn.btn-o.selected {
+            border-color: #43a047;
+            background: #e8f5e9;
+        }
+
+        .answer-btn.btn-x:hover, .answer-btn.btn-x.selected {
+            border-color: #e53935;
+            background: #ffebee;
+        }
+
+        .answer-btn:disabled {
+            cursor: default;
+            opacity: 0.6;
+            transform: none !important;
+        }
+
+        .answer-btn.selected {
+            opacity: 1 !important;
+        }
+
+        /* ===== 결과 피드백 ===== */
+        .feedback {
+            margin: 0 20px 20px;
+            padding: 20px;
+            border-radius: 16px;
+            animation: fadeIn 0.5s ease;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border: 2px solid #66bb6a;
+        }
+
+        .feedback.wrong {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            border: 2px solid #ef5350;
+        }
+
+        .feedback .fb-title {
+            font-size: 1.3em;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .feedback.correct .fb-title { color: #2e7d32; }
+        .feedback.wrong .fb-title { color: #c62828; }
+
+        .feedback .fb-answer {
+            font-weight: 700;
+            font-size: 1em;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .feedback .fb-explain {
+            color: #444;
+            line-height: 1.8;
+            font-size: 0.98em;
+        }
+
+        .next-btn {
+            display: none;
+            margin: 0 auto 25px;
+            padding: 14px 50px;
+            background: linear-gradient(135deg, #1565c0, #42a5f5);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(21, 101, 192, 0.3);
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(21, 101, 192, 0.4);
+        }
+
+        /* ===== 최종 결과 화면 ===== */
+        .result-screen {
+            display: none;
+            text-align: center;
+            padding: 30px 20px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .result-icon { font-size: 80px; margin-bottom: 10px; }
+
+        .result-title {
+            font-size: 1.8em;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .score-display {
+            font-size: 3.5em;
+            font-weight: 900;
+            margin: 20px 0;
+        }
+
+        .score-display .score-num { color: #2e7d32; }
+        .score-display .score-total { color: #999; font-size: 0.5em; }
+
+        .result-msg {
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .promise-box {
+            background: #fff8e1;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .promise-box h3 {
+            color: #f57f17;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .promise-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .promise-box li {
+            padding: 8px 0;
+            color: #333;
+            font-size: 1em;
+            line-height: 1.6;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+
+        .promise-box li:last-child { border-bottom: none; }
+
+        .help-box {
+            background: #ffebee;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .help-box p {
+            color: #c62828;
+            font-weight: 700;
+            font-size: 1em;
+            line-height: 1.8;
+        }
+
+        .retry-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 16px 50px;
+            background: linear-gradient(135deg, #43a047, #66bb6a);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(67, 160, 71, 0.4);
+        }
+
+        .retry-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        /* ===== 점수 뱃지 ===== */
+        .score-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+
+        .badge-perfect { background: #e8f5e9; color: #2e7d32; border: 2px solid #66bb6a; }
+        .badge-great { background: #e3f2fd; color: #1565c0; border: 2px solid #42a5f5; }
+        .badge-good { background: #fff8e1; color: #f57f17; border: 2px solid #ffb300; }
+        .badge-try { background: #fce4ec; color: #c62828; border: 2px solid #ef5350; }
+
+        /* ===== 별 효과 ===== */
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin: 15px 0;
+        }
+
+        .star {
+            font-size: 2.2em;
+            transition: all 0.3s;
+        }
+
+        .star.filled { animation: starPop 0.5s ease forwards; }
+        .star.empty { filter: grayscale(100%); opacity: 0.3; }
+
+        /* ===== 색상 테마 ===== */
+        .theme-1 { background: linear-gradient(135deg, #5c6bc0, #7986cb); }
+        .theme-2 { background: linear-gradient(135deg, #ef5350, #ef9a9a); }
+        .theme-3 { background: linear-gradient(135deg, #26a69a, #80cbc4); }
+        .theme-4 { background: linear-gradient(135deg, #8d6e63, #bcaaa4); }
+        .theme-5 { background: linear-gradient(135deg, #7e57c2, #b39ddb); }
+        .theme-6 { background: linear-gradient(135deg, #ec407a, #f48fb1); }
+        .theme-7 { background: linear-gradient(135deg, #ff7043, #ffab91); }
+        .theme-8 { background: linear-gradient(135deg, #42a5f5, #90caf9); }
+        .theme-9 { background: linear-gradient(135deg, #66bb6a, #a5d6a7); }
+        .theme-10 { background: linear-gradient(135deg, #ffa726, #ffcc80); }
+
+        /* ===== 애니메이션 ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes starPop {
+            0% { transform: scale(0); }
+            60% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-200px) rotate(720deg); opacity: 0; }
+        }
+
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            animation: confettiFall 3s ease forwards;
+            z-index: 1000;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ===== 반응형 ===== */
+        @media (max-width: 500px) {
+            .intro-screen h1 { font-size: 1.5em; }
+            .quiz-header { font-size: 1em; }
+            .situation-box p, .question-box p { font-size: 0.95em; }
+            .btn-area { gap: 10px; }
+            .answer-btn .btn-icon { font-size: 2em; }
+            .score-display { font-size: 2.5em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== 인트로 화면 ===== -->
+    <div class="intro-screen" id="introScreen">
+        <div class="camp-icon">🏕️</div>
+        <h1>야영 속 친구 존중 퀴즈</h1>
+        <p class="subtitle">또래 성폭력 예방 교육 | 초등학교 4학년</p>
+
+        <div class="intro-card">
+            <h3>📢 친구들에게 안내해요!</h3>
+            <p>
+                우리 반 친구들이 함께 야영을 갑니다! 🎒<br>
+                야영은 정말 즐겁지만, 친구의 몸과 마음을 소중히 여기는 것이 가장 중요해요.<br><br>
+                아래 상황을 읽고, 올바른 행동이 무엇인지 함께 생각해 봅시다.<br>
+                <strong>⭕ (맞아요)</strong> 또는 <strong>❌ (아니에요)</strong>를 골라 보세요!<br><br>
+                총 <strong>10문제</strong>이며, 모든 문제를 풀면 결과를 알려 드려요! 🌟
+            </p>
+        </div>
+
+        <button class="start-btn" onclick="startQuiz()">퀴즈 시작하기! 🚀</button>
+    </div>
+
+    <!-- ===== 퀴즈 화면 ===== -->
+    <div id="quizScreen" style="display:none;">
+        <div class="progress-area">
+            <div class="progress-text">
+                <span id="progressLabel">문제 1 / 10</span>
+                <span id="scoreLabel">맞힌 개수: 0</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="quiz-card" id="quizCard">
+            <div class="quiz-header" id="quizHeader">
+                <span class="q-emoji" id="qEmoji"></span>
+                <span id="qTitle"></span>
+            </div>
+
+            <div class="situation-box">
+                <div class="label">📖 상황</div>
+                <p id="qSituation"></p>
+            </div>
+
+            <div class="question-box">
+                <div class="label">❓ 퀴즈</div>
+                <p id="qQuestion"></p>
+            </div>
+
+            <div class="btn-area" id="btnArea">
+                <button class="answer-btn btn-o" onclick="selectAnswer(true)">
+                    <span class="btn-icon">⭕</span>
+                    <span class="btn-text">맞아요</span>
+                </button>
+                <button class="answer-btn btn-x" onclick="selectAnswer(false)">
+                    <span class="btn-icon">❌</span>
+                    <span class="btn-text">아니에요</span>
+                </button>
+            </div>
+
+            <div class="feedback" id="feedback">
+                <div class="fb-title" id="fbTitle"></div>
+                <div class="fb-answer" id="fbAnswer"></div>
+                <div class="fb-explain" id="fbExplain"></div>
+            </div>
+
+            <button class="next-btn" id="nextBtn" onclick="nextQuestion()" style="display:none;">
+                다음 문제 ➡️
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== 결과 화면 ===== -->
+    <div class="result-screen" id="resultScreen">
+        <div class="result-card">
+            <div class="result-icon" id="resultIcon"></div>
+            <div class="result-title" id="resultTitle"></div>
+
+            <div class="stars" id="starsArea"></div>
+
+            <div class="score-display">
+                <span class="score-num" id="finalScore"></span>
+                <span class="score-total"> / 10</span>
+            </div>
+
+            <div id="scoreBadge"></div>
+
+            <div class="result-msg" id="resultMsg"></div>
+
+            <div class="promise-box">
+                <h3>🌟 기억해요! 소중한 약속 🌟</h3>
+                <ul>
+                    <li>1️⃣ 내 몸은 소중해요. 친구의 몸도 똑같이 소중해요.</li>
+                    <li>2️⃣ "싫어", "하지 마"라고 말하면 반드시 멈춰요.</li>
+                    <li>3️⃣ 장난이라도 상대방이 싫어하면 그건 장난이 아니에요.</li>
+                    <li>4️⃣ 불편한 일이 생기면 반드시 어른에게 이야기해요.</li>
+                    <li>5️⃣ 친구가 힘들어하면 외면하지 않고 도와줘요.</li>
+                    <li>6️⃣ 사진은 반드시 허락을 받고 찍고 공유해요.</li>
+                </ul>
+            </div>
+
+            <div class="help-box">
+                <p>📞 도움이 필요할 때<br>
+                여성긴급전화 ☎ 1366 | 경찰 ☎ 112 | 아동학대신고 ☎ 112</p>
+            </div>
+
+            <button class="retry-btn" onclick="retryQuiz()">다시 풀어보기 🔄</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const quizzes = [
+    {
+        emoji: "🛏️", title: "상황 1. 방 안에서 옷 갈아입기", theme: "theme-1",
+        situation: "야영장에 도착해서 방을 배정받았어요. 같은 방을 쓰는 민수가 옷을 갈아입으려고 하는데, 지은이가 갑자기 방문을 열고 들어왔어요.",
+        question: "방에서 누군가 옷을 갈아입고 있을 때, 반드시 밖에서 \"들어가도 돼?\" 하고 물어본 뒤 허락을 받고 들어가야 해요.",
+        answer: true,
+        answerText: "⭕ 맞아요!",
+        explanation: "옷을 갈아입는 것은 아주 사적인 일이에요. 방에 들어가기 전에는 반드시 \"들어가도 돼?\"라고 물어보고, \"응, 괜찮아!\"라는 대답을 들은 뒤에 들어가야 해요. 이것을 '동의(허락)'라고 해요."
+    },
+    {
+        emoji: "📸", title: "상황 2. 재미있는 사진 찍기", theme: "theme-2",
+        situation: "캠프파이어가 끝나고 친구들끼리 사진을 찍고 있어요. 준호가 장난으로 수아의 치마를 들추면서 사진을 찍으려고 해요. \"장난이야, 장난! 재미있잖아~\"라고 말합니다.",
+        question: "\"장난\"이라고 말하면 친구의 몸을 함부로 만지거나 옷을 들춰도 괜찮다.",
+        answer: false,
+        answerText: "❌ 아니에요!",
+        explanation: "아무리 \"장난\"이라고 해도, 다른 사람의 옷을 들추거나 몸을 함부로 만지는 것은 절대 해서는 안 되는 행동이에요. 장난이라는 말로 상대방이 싫어하는 행동을 하는 것은 '성폭력'이 될 수 있어요. 상대방이 싫다고 느끼면 그것은 장난이 아닙니다."
+    },
+    {
+        emoji: "🚿", title: "상황 3. 세면장에서 생긴 일", theme: "theme-3",
+        situation: "세면장에서 양치질을 하고 있는데, 같은 반 친구 현우가 다른 친구 서윤이에게 \"너 몸이 왜 그렇게 생겼어? 뚱뚱하다~\"라고 큰 소리로 놀리고 있어요.",
+        question: "친구의 몸 모양이나 생김새에 대해 놀리는 것도 폭력이 될 수 있다.",
+        answer: true,
+        answerText: "⭕ 맞아요!",
+        explanation: "다른 사람의 몸에 대해 놀리거나 함부로 이야기하는 것은 '언어적 성폭력'이에요. 모든 사람의 몸은 소중하고, 각자 다른 모습인 것이 당연해요. 친구의 몸에 대해 놀리거나 평가하지 않아요."
+    },
+    {
+        emoji: "🌙", title: "상황 4. 밤에 잠을 잘 때", theme: "theme-4",
+        situation: "밤이 되어 방에서 잠을 자려고 해요. 태민이가 \"무서우니까 꼭 붙어서 자자\"라고 하면서 옆에 있는 하은이를 자꾸 안으려고 해요. 하은이는 \"싫어, 하지 마\"라고 했는데도 계속 그래요.",
+        question: "하은이가 \"싫어\"라고 분명히 말했으면, 태민이는 즉시 그 행동을 멈춰야 한다.",
+        answer: true,
+        answerText: "⭕ 맞아요!",
+        explanation: "\"싫어\", \"하지 마\"라는 말은 아주 중요한 거절의 표현이에요. 상대방이 싫다고 하면 무조건 멈춰야 해요. 무섭더라도 다른 방법(선생님께 말하기, 불 켜기 등)을 찾아야 하지, 상대방이 싫어하는 신체 접촉을 계속하면 안 돼요."
+    },
+    {
+        emoji: "👀", title: "상황 5. 몰래 엿보기", theme: "theme-5",
+        situation: "여학생들이 방에서 옷을 갈아입고 있어요. 동현이와 재훈이가 \"궁금하니까 살짝만 보자\"라고 하면서 방문 틈으로 몰래 엿보려고 해요.",
+        question: "궁금하더라도 다른 사람이 옷을 갈아입는 모습을 몰래 보는 것은 절대 해서는 안 되는 행동이다.",
+        answer: true,
+        answerText: "⭕ 맞아요!",
+        explanation: "다른 사람이 옷을 갈아입거나 씻는 모습을 몰래 보는 것은 심각한 성폭력 행동이에요. 이것은 법으로도 처벌받을 수 있는 일이에요. 궁금하다는 이유로 다른 사람의 사생활을 침해하면 절대 안 됩니다."
+    },
+    {
+        emoji: "🤝", title: "상황 6. 좋아한다는 표현", theme: "theme-6",
+        situation: "수진이가 같은 반 지호를 좋아해요. \"좋아하니까 괜찮지?\"라고 하면서 지호가 싫다고 하는데도 자꾸 팔짱을 끼고, 볼에 뽀뽀하려고 해요.",
+        question: "좋아하는 마음이 있더라도, 상대방이 원하지 않는 신체 접촉은 하면 안 된다.",
+        answer: true,
+        answerText: "⭕ 맞아요!",
+        explanation: "누군가를 좋아하는 마음은 자연스러운 거예요. 하지만 좋아한다고 해서 상대방이 원하지 않는 접촉을 하면 안 돼요. 진짜 좋아하는 마음이라면, 상대방의 마음도 존중해야 해요. \"좋아하니까 괜찮지?\"는 올바른 이유가 될 수 없어요."
+    },
+    {
+        emoji: "🆘", title: "상황 7. 불편한 일이 생겼을 때", theme: "theme-7",
+        situation: "야영 중에 한 친구가 나에게 불편한 행동을 했어요. 그 친구가 \"선생님한테 말하면 너 왕따 시킬 거야\"라고 협박했어요. 나는 무섭고 어떻게 해야 할지 모르겠어요.",
+        question: "누군가 나에게 불편한 행동을 하고 협박까지 한다면, 무서워도 반드시 선생님이나 부모님께 말씀드려야 한다.",
+        answer: true,
+        answerText: "⭕ 맞아요!",
+        explanation: "불편한 일을 당했을 때 어른에게 말하는 것은 '고자질'이 아니에요. 나를 지키는 아주 용감한 행동이에요! 협박하는 친구가 잘못된 것이지, 도움을 요청하는 것은 절대 잘못이 아니에요. 선생님, 부모님, 상담 선생님 등 믿을 수 있는 어른에게 꼭 이야기해요."
+    },
+    {
+        emoji: "💪", title: "상황 8. 친구를 도와주기", theme: "theme-8",
+        situation: "야영 중에 은서가 다른 친구한테 자꾸 싫은 신체 접촉을 당하고 있는 것을 봤어요. 은서는 \"하지 마...\"라고 작은 소리로 말하고 있지만, 상대 친구는 웃으면서 계속하고 있어요.",
+        question: "친구가 싫어하는 행동을 당하고 있을 때, 내가 나서서 \"그만해!\"라고 말하거나 선생님께 알리는 것이 좋다.",
+        answer: true,
+        answerText: "⭕ 맞아요!",
+        explanation: "친구가 힘든 상황에 있을 때 도와주는 것은 정말 멋진 일이에요! \"그만해, 쟤 싫다잖아!\"라고 말해 주거나, 빨리 선생님께 알려 주세요. 방관하지 않고 도와주는 친구가 진짜 좋은 친구예요."
+    },
+    {
+        emoji: "📱", title: "상황 9. 사진 공유하기", theme: "theme-9",
+        situation: "야영 중에 친구들이 세수하다가 물을 맞고 옷이 젖은 모습을 몰래 찍었어요. \"이거 단톡방에 올리면 웃기겠다!\"라고 하면서 허락 없이 사진을 공유하려고 해요.",
+        question: "다른 사람의 사진, 특히 옷이 젖거나 난처한 모습의 사진을 허락 없이 찍거나 공유하는 것은 잘못된 행동이다.",
+        answer: true,
+        answerText: "⭕ 맞아요!",
+        explanation: "다른 사람의 사진을 허락 없이 찍거나 공유하는 것은 잘못된 행동이에요. 특히 옷이 젖거나, 난처한 모습의 사진은 더욱 그래요. 이것은 '디지털 성폭력'이 될 수 있어요. 사진은 반드시 본인의 허락을 받고 찍고 공유해야 해요."
+    },
+    {
+        emoji: "✅", title: "상황 10. 올바른 거절 방법", theme: "theme-10",
+        situation: "야영에서 게임을 하다가 벌칙으로 \"포옹하기\"가 나왔어요. 그런데 유진이가 포옹하는 게 싫어요. 친구들이 \"벌칙이니까 해야지!\"라고 합니다.",
+        question: "게임 벌칙이라도, 신체 접촉이 싫으면 \"싫어요, 안 할래요\"라고 말할 권리가 있다.",
+        answer: true,
+        answerText: "⭕ 맞아요!",
+        explanation: "어떤 상황에서든 나의 몸에 대한 결정은 내가 할 수 있어요. 게임 벌칙이라고 해도, 신체 접촉이 싫으면 거절할 권리가 있어요. \"나는 포옹이 싫어. 다른 벌칙으로 바꿔 줘!\"라고 당당하게 말해도 돼요. 우리 모두 서로의 거절을 존중해요."
+    }
+];
+
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+function startQuiz() {
+    document.getElementById('introScreen').style.display = 'none';
+    document.getElementById('quizScreen').style.display = 'block';
+    currentQ = 0;
+    score = 0;
+    answered = false;
+    loadQuestion();
+}
+
+function loadQuestion() {
+    const q = quizzes[currentQ];
+    answered = false;
+
+    // 진행바
+    document.getElementById('progressLabel').textContent = `문제 ${currentQ + 1} / 10`;
+    document.getElementById('scoreLabel').textContent = `맞힌 개수: ${score}`;
+    document.getElementById('progressBar').style.width = `${(currentQ / 10) * 100}%`;
+
+    // 헤더
+    const header = document.getElementById('quizHeader');
+    header.className = 'quiz-header ' + q.theme;
+    document.getElementById('qEmoji').textContent = q.emoji;
+    document.getElementById('qTitle').textContent = q.title;
+
+    // 내용
+    document.getElementById('qSituation').textContent = q.situation;
+    document.getElementById('qQuestion').textContent = q.question;
+
+    // 버튼 초기화
+    const btns = document.querySelectorAll('.answer-btn');
+    btns.forEach(btn => {
+        btn.disabled = false;
+        btn.classList.remove('selected');
+    });
+
+    // 피드백 & 다음버튼 숨기기
+    document.getElementById('feedback').style.display = 'none';
+    document.getElementById('nextBtn').style.display = 'none';
+
+    // 카드 애니메이션
+    const card = document.getElementById('quizCard');
+    card.style.animation = 'none';
+    card.offsetHeight; // reflow
+    card.style.animation = 'slideUp 0.5s ease';
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectAnswer(userAnswer) {
+    if (answered) return;
+    answered = true;
+
+    const q = quizzes[currentQ];
+    const isCorrect = (userAnswer === q.answer);
+
+    if (isCorrect) score++;
+
+    // 버튼 상태
+    const btns = document.querySelectorAll('.answer-btn');
+    btns.forEach(btn => btn.disabled = true);
+
+    if (userAnswer) {
+        btns[0].classList.add('selected');
+    } else {
+        btns[1].classList.add('selected');
+    }
+
+    // 피드백
+    const fb = document.getElementById('feedback');
+    fb.style.display = 'block';
+    fb.className = 'feedback ' + (isCorrect ? 'correct' : 'wrong');
+
+    document.getElementById('fbTitle').textContent = isCorrect
+        ? '🎉 정답이에요! 잘했어요!'
+        : '😢 아쉬워요! 다시 생각해 봐요.';
+
+    document.getElementById('fbAnswer').textContent = '💡 정답: ' + q.answerText;
+    document.getElementById('fbExplain').textContent = '📝 ' + q.explanation;
+
+    // 점수 업데이트
+    document.getElementById('scoreLabel').textContent = `맞힌 개수: ${score}`;
+
+    // 다음 버튼
+    const nextBtn = document.getElementById('nextBtn');
+    nextBtn.style.display = 'block';
+    nextBtn.textContent = currentQ < 9 ? '다음 문제 ➡️' : '결과 보기 🏆';
+
+    setTimeout(() => {
+        fb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 200);
+}
+
+function nextQuestion() {
+    currentQ++;
+    if (currentQ >= 10) {
+        showResult();
+    } else {
+        loadQuestion();
+    }
+}
+
+function showResult() {
+    document.getElementById('quizScreen').style.display = 'none';
+    document.getElementById('resultScreen').style.display = 'block';
+
+    document.getElementById('finalScore').textContent = score;
+
+    // 별
+    let starsHTML = '';
+    for (let i = 0; i < 5; i++) {
+        const filled = i < Math.ceil(score / 2);
+        starsHTML += `<span class="star ${filled ? 'filled' : 'empty'}" style="animation-delay:${i * 0.15}s">⭐</span>`;
+    }
+    document.getElementById('starsArea').innerHTML = starsHTML;
+
+    // 결과 메시지
+    let icon, title, badge, badgeClass, msg;
+
+    if (score === 10) {
+        icon = '🏆';
+        title = '완벽해요!';
+        badge = '🌟 친구 존중 마스터 🌟';
+        badgeClass = 'badge-perfect';
+        msg = '모든 문제를 맞혔어요! 친구의 몸과 마음을 존중하는 방법을 아주 잘 알고 있네요. 야영에서도 멋진 친구가 되어 주세요!';
+        createConfetti();
+    } else if (score >= 8) {
+        icon = '🎉';
+        title = '대단해요!';
+        badge = '💎 존중 달인 💎';
+        badgeClass = 'badge-great';
+        msg = '정말 잘했어요! 대부분의 상황에서 올바른 판단을 할 수 있네요. 틀린 문제를 다시 한 번 살펴보면 더 완벽해질 거예요!';
+    } else if (score >= 5) {
+        icon = '😊';
+        title = '잘하고 있어요!';
+        badge = '📚 열심히 배우는 중 📚';
+        badgeClass = 'badge-good';
+        msg = '절반 이상 맞혔어요! 조금 더 배우면 친구를 존중하는 방법을 완벽하게 알 수 있을 거예요. 다시 한 번 풀어 볼까요?';
+    } else {
+        icon = '💪';
+        title = '함께 배워요!';
+        badge = '🌱 성장 중 🌱';
+        badgeClass = 'badge-try';
+        msg = '괜찮아요! 이 퀴즈를 통해 중요한 것들을 새로 배웠어요. 다시 한 번 풀어보면서 친구를 존중하는 방법을 익혀 봐요!';
+    }
+
+    document.getElementById('resultIcon').textContent = icon;
+    document.getElementById('resultTitle').textContent = title;
+    document.getElementById('resultTitle').style.color = score >= 8 ? '#2e7d32' : score >= 5 ? '#f57f17' : '#c62828';
+    document.getElementById('scoreBadge').innerHTML = `<span class="score-badge ${badgeClass}">${badge}</span>`;
+    document.getElementById('resultMsg').textContent = msg;
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function createConfetti() {
+    const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff6fb7', '#a66cff'];
+    for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti-piece';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.top = '-10px';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+        confetti.style.animationDelay = Math.random() * 1 + 's';
+        confetti.style.width = (6 + Math.random() * 8) + 'px';
+        confetti.style.height = (6 + Math.random() * 8) + 'px';
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+    }
+}
+
+function retryQuiz() {
+    document.getElementById('resultScreen').style.display = 'none';
+    document.getElementById('quizScreen').style.display = 'block';
+    currentQ = 0;
+    score = 0;
+    answered = false;
+    loadQuestion();
+}
+</script>
+
+</body>
+</html>
